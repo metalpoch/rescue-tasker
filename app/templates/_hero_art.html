@@ -1,0 +1,226 @@
+{# Ilustración propia (SVG inline): sala de recuperación con un perro y su tarea mordida.
+   Animación: clases Tailwind, desactivada con motion-reduce. Sin imágenes de terceros. #}
+<svg class="h-full w-full" viewBox="0 0 640 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de un perro con una tarea mordida" focusable="false">
+  <defs>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0a1a7a" flood-opacity="0.38"/>
+    </filter>
+    <filter id="sh2" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#0a1a7a" flood-opacity="0.3"/>
+    </filter>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Mordiscos en el borde de la hoja -->
+    <mask id="bite" maskUnits="userSpaceOnUse" x="-100" y="-115" width="200" height="230">
+      <rect x="-100" y="-115" width="200" height="230" fill="#fff"/>
+      <circle cx="80" cy="-55" r="16" fill="#000"/>
+      <circle cx="81" cy="-14" r="13" fill="#000"/>
+      <circle cx="82" cy="30" r="17" fill="#000"/>
+      <circle cx="80" cy="72" r="11" fill="#000"/>
+      <circle cx="-34" cy="92" r="14" fill="#000"/>
+      <circle cx="6" cy="94" r="11" fill="#000"/>
+      <circle cx="40" cy="92" r="9" fill="#000"/>
+      <circle cx="-80" cy="-92" r="24" fill="#000"/>
+      <circle cx="70" cy="-92" r="12" fill="#000"/>
+    </mask>
+    <g id="bone">
+      <rect x="-26" y="-6" width="52" height="12" rx="6"/>
+      <circle cx="-27" cy="-7" r="9"/><circle cx="-27" cy="7" r="9"/>
+      <circle cx="27" cy="-7" r="9"/><circle cx="27" cy="7" r="9"/>
+    </g>
+  </defs>
+
+  <!-- Halo y círculos de fondo -->
+  <circle cx="320" cy="330" r="300" fill="url(#glow)"/>
+  <circle cx="320" cy="330" r="250" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="320" cy="330" r="190" fill="#fff" fill-opacity="0.07"/>
+
+  <!-- Título de la escena -->
+  <g font-family="Inter Tight, system-ui, sans-serif">
+    <rect x="110" y="8" width="420" height="36" rx="18" fill="#0b0d12" fill-opacity="0.86"/>
+    <text x="320" y="32" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="1.2">SALA DE RECUPERACIÓN · CASO N.º 1.204</text>
+  </g>
+
+  <!-- Sombra en el suelo -->
+  <ellipse cx="320" cy="562" rx="150" ry="16" fill="#0a1a7a" fill-opacity="0.35"/>
+
+  <!-- PERRO -->
+  <!-- cola -->
+  <path d="M398 520C444 520 458 470 434 440" fill="none" stroke="#0b0d12" stroke-width="26" stroke-linecap="round"/>
+  <path d="M398 520C444 520 458 470 434 440" fill="none" stroke="#b8763c" stroke-width="18" stroke-linecap="round"/>
+  <!-- cuerpo -->
+  <ellipse cx="320" cy="470" rx="88" ry="92" fill="#f5c987" stroke="#0b0d12" stroke-width="4"/>
+  <ellipse cx="320" cy="505" rx="52" ry="52" fill="#fbe3b8"/>
+  <!-- orejas caídas -->
+  <ellipse cx="240" cy="290" rx="30" ry="58" transform="rotate(14 240 290)" fill="#b8763c" stroke="#0b0d12" stroke-width="4"/>
+  <ellipse cx="400" cy="290" rx="30" ry="58" transform="rotate(-14 400 290)" fill="#b8763c" stroke="#0b0d12" stroke-width="4"/>
+  <!-- cabeza -->
+  <ellipse cx="320" cy="270" rx="88" ry="80" fill="#f5c987" stroke="#0b0d12" stroke-width="4"/>
+  <ellipse cx="320" cy="302" rx="48" ry="34" fill="#fbe3b8"/>
+  <!-- ojos culpables -->
+  <circle cx="288" cy="252" r="15" fill="#fff" stroke="#0b0d12" stroke-width="3"/>
+  <circle cx="352" cy="252" r="15" fill="#fff" stroke="#0b0d12" stroke-width="3"/>
+  <circle cx="285" cy="259" r="7.5" fill="#0b0d12"/>
+  <circle cx="349" cy="259" r="7.5" fill="#0b0d12"/>
+  <circle cx="283" cy="256" r="2.4" fill="#fff"/>
+  <circle cx="347" cy="256" r="2.4" fill="#fff"/>
+  <path d="M268 238L302 223M372 238L338 223" fill="none" stroke="#0b0d12" stroke-width="5" stroke-linecap="round"/>
+  <!-- gota de sudor -->
+  <path d="M404 204c-10 15 0 26 0 26s10-11 0-26z" fill="#bfe6ff" stroke="#0b0d12" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- hocico -->
+  <ellipse cx="320" cy="283" rx="16" ry="11" fill="#1f1410"/>
+  <ellipse cx="315" cy="279" rx="4.5" ry="2.5" fill="#fff" fill-opacity="0.7"/>
+  <path d="M320 294V304M320 304Q304 322 290 310M320 304Q336 322 350 310" fill="none" stroke="#0b0d12" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="327" cy="325" rx="9" ry="13" fill="#ff7aa8" stroke="#0b0d12" stroke-width="3"/>
+  <!-- baba -->
+  <path d="M346 318q5 22 0 44" fill="none" stroke="#cfe9ff" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="346" cy="368" rx="4.5" ry="6" fill="#cfe9ff"/>
+  <!-- collar amarillo -->
+  <path d="M246 340Q320 380 394 340" fill="none" stroke="#0b0d12" stroke-width="20" stroke-linecap="round"/>
+  <path d="M246 340Q320 380 394 340" fill="none" stroke="#ffd21f" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="320" cy="373" r="10" fill="#ffd21f" stroke="#0b0d12" stroke-width="3"/>
+
+  <!-- HOJA DE TAREA MORDIDA -->
+  <g transform="translate(320 456) rotate(-4)">
+    <g filter="url(#sh2)">
+      <g mask="url(#bite)">
+        <rect x="-80" y="-92" width="160" height="184" rx="6" fill="#fffdf6"/>
+        <rect x="-58" y="-72" width="70" height="8" rx="3" fill="#94a3b8"/>
+        <rect x="-58" y="-48" width="116" height="5" rx="2" fill="#cbd5e1"/>
+        <rect x="-58" y="-30" width="116" height="5" rx="2" fill="#cbd5e1"/>
+        <rect x="-58" y="-12" width="116" height="5" rx="2" fill="#cbd5e1"/>
+        <rect x="-58" y="6" width="74" height="5" rx="2" fill="#cbd5e1"/>
+        <text x="-6" y="64" font-size="42" font-weight="800" fill="#e11d48" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif">A+</text>
+        <path d="M-40 58L-2 46" stroke="#0b0d12" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="42" cy="-28" rx="15" ry="9" fill="#a5d8ff" fill-opacity="0.85"/>
+        <circle cx="-44" cy="24" r="8" fill="#a5d8ff" fill-opacity="0.85"/>
+        <ellipse cx="30" cy="12" rx="6" ry="10" fill="#a5d8ff" fill-opacity="0.85"/>
+      </g>
+    </g>
+  </g>
+  <!-- patas delanteras sobre la hoja -->
+  <g fill="#f5c987" stroke="#0b0d12" stroke-width="4">
+    <ellipse cx="248" cy="541" rx="28" ry="18"/>
+    <ellipse cx="392" cy="541" rx="28" ry="18"/>
+  </g>
+  <path d="M238 534v14M250 532v16M262 534v14M378 534v14M390 532v16M402 534v14" fill="none" stroke="#0b0d12" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Pinzas con un fragmento de papel -->
+  <g transform="translate(120 330)">
+    <g class="animate-float-alt motion-reduce:animate-none [animation-delay:-2s]" filter="url(#sh2)">
+      <path d="M-62 56L30 -4" fill="none" stroke="#0b0d12" stroke-width="12" stroke-linecap="round"/>
+      <path d="M-64 68L32 4" fill="none" stroke="#0b0d12" stroke-width="12" stroke-linecap="round"/>
+      <path d="M-62 56L30 -4" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-64 68L32 4" fill="none" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+      <path d="M34 -30l26 6-4 30-26-2z" fill="#fffdf6" stroke="#cbd5e1" stroke-width="2"/>
+      <path d="M40 -20h14M39 -12h14" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Sello RESCATADA -->
+  <g transform="translate(548 238) rotate(-14)">
+    <g class="animate-float motion-reduce:animate-none [animation-delay:-1s]" filter="url(#sh)">
+      <circle r="54" fill="#ffd21f"/>
+      <circle r="45" fill="none" stroke="#0b0d12" stroke-width="2.5" stroke-dasharray="3 5"/>
+      <text y="-3" font-size="13" font-weight="800" letter-spacing="0.2" fill="#0b0d12" text-anchor="middle" font-family="Inter Tight, system-ui, sans-serif">RESCATADA</text>
+      <path d="M-14 14l9 9 19-20" fill="none" stroke="#0b6b45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- Lupa de rescatista -->
+  <g transform="translate(546 392)">
+    <g class="animate-float-slow motion-reduce:animate-none [animation-delay:-4s]" filter="url(#sh2)">
+      <path d="M24 26L58 62" stroke="#0b0d12" stroke-width="16" stroke-linecap="round"/>
+      <path d="M24 26L58 62" stroke="#ffd21f" stroke-width="8" stroke-linecap="round"/>
+      <circle r="36" fill="#fff" fill-opacity="0.28" stroke="#0b0d12" stroke-width="9"/>
+      <path d="M-20 -8A22 22 0 0 1 -6 -22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Huesos -->
+  <g transform="translate(74 452) rotate(-28)">
+    <g class="animate-float motion-reduce:animate-none [animation-delay:-3s]" filter="url(#sh2)">
+      <use href="#bone" fill="#fff" transform="scale(1.35)"/>
+    </g>
+  </g>
+  <g transform="translate(598 500) rotate(24)">
+    <g class="animate-float-alt motion-reduce:animate-none">
+      <use href="#bone" fill="#ffd21f"/>
+    </g>
+  </g>
+
+  <!-- Círculos, anillos y destellos -->
+  <g transform="translate(62 196)">
+    <g class="animate-float motion-reduce:animate-none" filter="url(#sh2)">
+      <circle r="30" fill="none" stroke="#ffd21f" stroke-width="13"/>
+    </g>
+  </g>
+  <g transform="translate(40 400)">
+    <g class="animate-float-alt motion-reduce:animate-none [animation-delay:-2s]" filter="url(#sh2)">
+      <circle r="16" fill="#3ddc97"/>
+    </g>
+  </g>
+  <g transform="translate(600 168)">
+    <g class="animate-float motion-reduce:animate-none [animation-delay:-5s]" filter="url(#sh2)">
+      <circle r="13" fill="#ffd21f"/>
+    </g>
+  </g>
+  <g transform="translate(180 120)">
+    <g class="animate-float-slow motion-reduce:animate-none">
+      <circle r="10" fill="#ffc2dc"/>
+    </g>
+  </g>
+  <g transform="translate(596 36)">
+    <g class="animate-float motion-reduce:animate-none [animation-delay:-3s]">
+      <path d="M0 -13V13M-13 0H13" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(470 120)">
+    <g class="animate-float-slow motion-reduce:animate-none [animation-delay:-2s]">
+      <circle r="18" fill="none" stroke="#dccdff" stroke-width="8"/>
+    </g>
+  </g>
+
+  <!-- Tarjetas flotantes -->
+  <g font-family="Inter Tight, system-ui, sans-serif">
+    <g transform="translate(14 70) rotate(-4)">
+      <g class="animate-float motion-reduce:animate-none" filter="url(#sh)">
+        <rect width="266" height="76" rx="20" fill="#fff"/>
+        <circle cx="38" cy="38" r="18" fill="#1fb57a"/>
+        <path d="M29 38l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="68" y="34" font-size="19" font-weight="800" fill="#0b0d12">Mate 3.º:</text>
+        <text x="68" y="58" font-size="18" font-weight="600" fill="#475569">recuperada</text>
+      </g>
+    </g>
+    <g transform="translate(360 84) rotate(3)">
+      <g class="animate-float-slow motion-reduce:animate-none [animation-delay:-3s]" filter="url(#sh)">
+        <rect width="270" height="76" rx="20" fill="#fff"/>
+        <circle cx="38" cy="38" r="18" fill="#ff8fc0"/>
+        <circle cx="47" cy="28" r="8" fill="#fff"/>
+        <text x="68" y="34" font-size="19" font-weight="800" fill="#0b0d12">Ensayo de historia:</text>
+        <text x="68" y="58" font-size="18" font-weight="600" fill="#475569">masticada</text>
+      </g>
+    </g>
+    <g transform="translate(6 560) rotate(2)">
+      <g class="animate-float-alt motion-reduce:animate-none [animation-delay:-1s]" filter="url(#sh)">
+        <rect width="272" height="76" rx="20" fill="#fff"/>
+        <circle cx="38" cy="38" r="18" fill="#ffd21f"/>
+        <path d="M38 27v13" stroke="#0b0d12" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="38" cy="47" r="2.6" fill="#0b0d12"/>
+        <text x="68" y="34" font-size="19" font-weight="800" fill="#0b0d12">Lectura de biología:</text>
+        <text x="68" y="58" font-size="18" font-weight="600" fill="#475569">en cuarentena</text>
+      </g>
+    </g>
+    <g transform="translate(366 560) rotate(-3)">
+      <g class="animate-float motion-reduce:animate-none [animation-delay:-4s]" filter="url(#sh)">
+        <rect width="268" height="76" rx="20" fill="#fff"/>
+        <circle cx="38" cy="38" r="18" fill="#2f5bff"/>
+        <path d="M38 26c6 7 9 11 9 15a9 9 0 0 1-18 0c0-4 3-8 9-15z" fill="#fff"/>
+        <text x="68" y="34" font-size="19" font-weight="800" fill="#0b0d12">SLA de babas:</text>
+        <text x="68" y="58" font-size="18" font-weight="600" fill="#475569">cumplido</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Rescatadores de Tareas: el perro se la comió (parodia){% endblock %}</title>
+  <meta name="description" content="{% block description %}Parodia: la startup que rescata tareas devoradas por perros. Recuperación forense de papel, SLA de babas y rescatistas certificados. Todo es broma.{% endblock %}">
+  {% block robots %}{% endblock %}
+  <meta name="theme-color" content="#2f5bff">
+  {% if public_base_url %}
+  <link rel="canonical" href="{{ public_base_url }}{{ canonical_path }}">
+  <meta property="og:url" content="{{ public_base_url }}{{ canonical_path }}">
+  {% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES"><!-- PROVISIONAL: confirmar variante regional del español -->
+  <meta property="og:site_name" content="Rescatadores de Tareas">
+  <meta property="og:title" content="{% block og_title %}Rescatadores de Tareas — Tu perro se la comió. Nosotros la recuperamos.{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Una parodia deadpan sobre startups, perros y deberes masticados. Únete a la lista de espera de una empresa que no existe.{% endblock %}">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="{{ url_for('static', path='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}?v={{ static_v('css/styles.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="min-h-screen bg-ink font-sans text-ink antialiased">
+  <a href="#contenido" class="sr-only rounded-full bg-white px-4 py-2 font-semibold focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">Saltar al contenido</a>
+  {% block body %}
+  <main id="contenido" class="mx-auto max-w-3xl px-4 py-10 sm:py-16">
+    <div class="rounded-[2rem] bg-white p-6 sm:p-12">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+  {% include "_footer.html" %}
+  {% endblock %}
+  <script src="{{ url_for('static', path='js/main.js') }}?v={{ static_v('js/main.js') }}" defer></script>
+</body>
+</html>

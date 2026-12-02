@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply scroll-smooth motion-reduce:scroll-auto; }
+  body { @apply font-sans; }
+  :focus-visible { outline: 3px solid #2f5bff; outline-offset: 3px; border-radius: 6px; }
+  .on-dark :focus-visible { outline-color: #ffffff; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-70; }
+  .btn-primary { @apply bg-brand text-white hover:bg-brand-dark; }
+  .btn-ink { @apply bg-ink text-white hover:bg-slate-800; }
+  .btn-ghost { @apply border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-white; }
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+  .field-input { @apply block w-full rounded-xl border border-slate-500 bg-white px-4 py-3 text-base text-ink placeholder:text-slate-500 focus:border-brand aria-[invalid=true]:border-red-700 aria-[invalid=true]:bg-red-50; }
+  .field-error { @apply mt-1.5 text-sm font-medium text-red-700; }
+  .section-title { @apply font-display text-4xl font-extrabold leading-[1.02] tracking-tighter text-ink sm:text-5xl; }
+  .eyebrow { @apply text-sm font-bold uppercase tracking-widest text-brand; }
+}

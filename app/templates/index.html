@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+
+
+
+{% block body %}
+<div class="relative p-3 sm:p-5">
+
+  <!-- ============ NAV (superpuesto sobre la mitad derecha en escritorio) ============ -->
+  <header class="absolute inset-x-3 top-3 z-30 sm:inset-x-5 sm:top-5 lg:left-1/2 lg:px-10 xl:px-12">
+    <div class="relative flex items-center justify-between gap-6 rounded-full bg-white/95 py-2 pl-4 pr-2 shadow-lg backdrop-blur lg:bg-transparent lg:px-0 lg:py-6 lg:shadow-none">
+      <a href="/" class="flex items-center gap-2 whitespace-nowrap font-display text-base font-extrabold tracking-tight text-ink nav:text-[14px]" aria-label="Rescatadores de Tareas, inicio">
+        {% include "_logo.html" %}
+        <span class="max-[380px]:text-sm">Rescatadores de Tareas</span>
+      </a>
+      <nav aria-label="Principal">
+        <button id="nav-toggle" type="button" class="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white nav:hidden" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+          <svg data-icon="open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg data-icon="close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <ul id="nav-menu" class="absolute left-0 right-0 top-full mt-2 hidden flex-col gap-1 rounded-3xl bg-white p-4 shadow-xl nav:static nav:mt-0 nav:flex nav:flex-row nav:items-center nav:gap-4 nav:bg-transparent nav:p-0 nav:shadow-none">
+          <!-- Metodología → #como-funciona; Tarifas → #precios; El equipo → #acerca (sección "Por qué confiar en nosotros"). -->
+          <li><a class="block whitespace-nowrap rounded-xl px-3 py-3 font-semibold text-ink hover:text-brand nav:text-[14px] nav:px-0 nav:py-1" href="#como-funciona">Metodología</a></li>
+          <li><a class="block whitespace-nowrap rounded-xl px-3 py-3 font-semibold text-ink hover:text-brand nav:text-[14px] nav:px-0 nav:py-1" href="#precios">Tarifas</a></li>
+          <li><a class="block whitespace-nowrap rounded-xl px-3 py-3 font-semibold text-ink hover:text-brand nav:text-[14px] nav:px-0 nav:py-1" href="#acerca">El equipo</a></li>
+                    <li><a class="btn btn-ink nav:text-[14px] mt-1 w-full whitespace-nowrap nav:mt-0 nav:w-auto nav:px-4 nav:py-2.5" href="#registro">Solicitar rescate</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ HERO ============ -->
+    <section aria-labelledby="hero-title" class="grid overflow-hidden rounded-[2rem] bg-white lg:min-h-[min(calc(100svh-2.5rem),58rem)] lg:grid-cols-2">
+      <div class="relative h-[27rem] overflow-hidden bg-gradient-to-br from-[#8db8ff] via-brand to-brand-deep pt-[4.5rem] sm:h-[31rem] lg:h-auto lg:pt-0">
+        {% include "_hero_art.html" %}
+      </div>
+
+      <div class="flex flex-col justify-between gap-12 px-6 py-10 sm:px-10 lg:px-10 lg:pb-10 lg:pt-28 xl:px-12 xl:pb-12">
+        <div>
+          <p class="inline-block rounded-full bg-brand-50 px-4 py-1.5 text-sm font-bold text-brand-deep">Recuperación forense de papel masticado</p>
+          <h1 id="hero-title" class="mt-6 font-display text-[2.6rem] font-extrabold leading-[0.98] tracking-tighter text-ink sm:text-6xl lg:text-5xl xl:text-[3.9rem] 2xl:text-[4.4rem]">Tu perro se la comió. <span class="text-brand">Nosotros la recuperamos.</span></h1>
+          <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600 sm:text-xl lg:text-lg xl:text-xl">Rescatadores de Tareas es la primera plataforma de recuperación de deberes devorados por mascotas. Protocolo certificado, rescatistas con guantes y cero juicios hacia el perro.</p>
+          <div class="mt-8 flex flex-col items-start gap-3 sm:flex-row lg:flex-col xl:flex-row">
+            <a class="btn btn-primary whitespace-nowrap" href="#registro">Reservar mi rescate</a>
+            <a class="btn btn-ghost whitespace-nowrap" href="#como-funciona">Ver el protocolo</a>
+          </div>
+        </div>
+
+        <!-- Cifras ficticias (parodia); el pie de página lo declara. -->
+        <dl class="grid grid-cols-2 divide-x divide-slate-300 border-t border-slate-200 pt-8">
+          <div class="pr-4 sm:pr-8 lg:pr-5 xl:pr-8">
+            <dt class="whitespace-nowrap font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-3xl xl:text-4xl">1.204</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">tareas rescatadas de las fauces</dd>
+          </div>
+          <div class="pl-4 sm:pl-8 lg:pl-5 xl:pl-8">
+            <dt class="whitespace-nowrap font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-3xl xl:text-4xl">99,3&nbsp;%</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">de cumplimiento del SLA de babas</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ RESTO DE SECCIONES ============ -->
+    <div class="mt-3 rounded-[2rem] bg-white sm:mt-5">
+
+      <section id="como-funciona" aria-labelledby="como-title" class="mx-auto max-w-6xl scroll-mt-6 px-6 py-16 sm:px-10 sm:py-24">
+        <h2 id="como-title" class="section-title">Protocolo de rescate en 3 pasos</h2>
+        <ol class="mt-10 grid gap-5 md:grid-cols-3">
+          <li class="rounded-3xl bg-sun/30 p-7">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-sun font-display text-2xl font-extrabold" aria-hidden="true">1</span>
+            <h3 class="mt-5 font-display text-2xl font-bold tracking-tight">Reporta el incidente</h3>
+            <p class="mt-2 text-lg leading-relaxed text-slate-700">Cuéntanos qué fue mordido, por quién y con cuánto entusiasmo.</p>
+          </li>
+          <li class="rounded-3xl bg-rose-soft p-7">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#ff8fc0] font-display text-2xl font-extrabold" aria-hidden="true">2</span>
+            <h3 class="mt-5 font-display text-2xl font-bold tracking-tight">Despliegue de rescatistas</h3>
+            <p class="mt-2 text-lg leading-relaxed text-slate-700">Nuestro equipo certificado llega con pinzas, lupa y paciencia infinita.</p>
+          </li>
+          <li class="rounded-3xl bg-lilac-soft p-7">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-lilac font-display text-2xl font-extrabold" aria-hidden="true">3</span>
+            <h3 class="mt-5 font-display text-2xl font-bold tracking-tight">Recuperación forense</h3>
+            <p class="mt-2 text-lg leading-relaxed text-slate-700">Reconstruimos cada fragmento y lo entregamos en bolsa hermética etiquetada.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="acerca" aria-labelledby="beneficios-title" class="mx-auto max-w-6xl scroll-mt-6 px-6 pb-16 sm:px-10 sm:pb-24">
+        <h2 id="beneficios-title" class="section-title">Por qué confiar en nosotros</h2>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          <article class="rounded-3xl border border-slate-200 p-7">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3 3.6 5.5 6.3 5.5 9.2a5.5 5.5 0 11-11 0c0-2.9 2.5-5.6 5.5-9.2z"/></svg>
+            </span>
+            <h3 class="mt-5 font-display text-2xl font-bold tracking-tight">SLA de babas</h3>
+            <p class="mt-2 text-lg leading-relaxed text-slate-700">Humedad máxima garantizada dentro de un estándar que redactamos nosotros mismos.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 p-7">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-mint-soft text-mint-ink" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></svg>
+            </span>
+            <h3 class="mt-5 font-display text-2xl font-bold tracking-tight">Rescatistas certificados</h3>
+            <p class="mt-2 text-lg leading-relaxed text-slate-700">Todos aprobaron un curso de cuarenta minutos y un examen que corrigió otro perro.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 p-7">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-lilac-soft text-[#43238f]" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 011 1v1H8V5a1 1 0 011-1zM6 6h12a1 1 0 011 1v13a1 1 0 01-1 1H6a1 1 0 01-1-1V7a1 1 0 011-1zM9 12h6M9 16h4"/></svg>
+            </span>
+            <h3 class="mt-5 font-display text-2xl font-bold tracking-tight">Cadena de custodia</h3>
+            <p class="mt-2 text-lg leading-relaxed text-slate-700">Cada fragmento queda registrado, numerado y tratado con el respeto que merece un papel mordido.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="precios" aria-labelledby="precios-title" class="mx-auto max-w-6xl scroll-mt-6 px-6 pb-16 sm:px-10 sm:pb-24">
+        <div class="rounded-3xl bg-ink p-8 text-white sm:p-12">
+          <h2 id="precios-title" class="font-display text-4xl font-extrabold tracking-tighter sm:text-5xl">Tarifas transparentes</h2>
+          <ul class="mt-8 grid gap-4 md:grid-cols-3">
+            <li class="rounded-2xl bg-white/10 p-6 text-lg leading-relaxed text-slate-200"><strong class="block font-display text-xl font-bold text-white">Plan Cachorro:</strong> gratis, porque aún no existimos.</li>
+            <li class="rounded-2xl bg-white/10 p-6 text-lg leading-relaxed text-slate-200"><strong class="block font-display text-xl font-bold text-white">Plan Mordisco:</strong> un hueso imaginario por tarea rescatada.</li>
+            <li class="rounded-2xl bg-white/10 p-6 text-lg leading-relaxed text-slate-200"><strong class="block font-display text-xl font-bold text-white">Plan Corporativo:</strong> contáctanos y haremos como que tenemos un equipo comercial.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ TESTIMONIOS (ficticios) ============ -->
+      <section id="testimonios" aria-labelledby="testimonios-title" class="mx-auto max-w-6xl scroll-mt-6 px-6 pb-16 sm:px-10 sm:pb-24">
+        <h2 id="testimonios-title" class="section-title">Lo que dicen nuestros rescatados</h2>
+        <p class="mt-3 text-sm font-semibold text-slate-600">Testimonios ficticios, como todo lo demás.</p>
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          <figure class="flex flex-col justify-between rounded-3xl bg-sun/30 p-7">
+            <blockquote class="text-lg leading-relaxed text-slate-800">
+              <p>«Esperaba un milagro. Recibí un informe de 14 páginas sobre las marcas de colmillo. Jamás me sentí tan comprendido.»</p>
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sun font-display text-sm font-extrabold" aria-hidden="true">DC</span>
+              <span class="text-sm leading-snug text-slate-700"><strong class="block font-display text-base font-bold text-ink">Don Croquetas Valdivieso</strong>propietario de un beagle con criterio propio</span>
+            </figcaption>
+          </figure>
+          <figure class="flex flex-col justify-between rounded-3xl bg-rose-soft p-7">
+            <blockquote class="text-lg leading-relaxed text-slate-800">
+              <p>«El rescatista llegó con lupa y bata. Mi gato lo miró con desprecio. Servicio impecable.»</p>
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#ff8fc0] font-display text-sm font-extrabold" aria-hidden="true">PM</span>
+              <span class="text-sm leading-snug text-slate-700"><strong class="block font-display text-base font-bold text-ink">Dra. Pelusa Mendiolaza-Ladrido</strong>coleccionista de calcetines desparejados</span>
+            </figcaption>
+          </figure>
+          <figure class="flex flex-col justify-between rounded-3xl bg-lilac-soft p-7">
+            <blockquote class="text-lg leading-relaxed text-slate-800">
+              <p>«Pensé que no había esperanza. Entonces llegó el protocolo, y la esperanza llegó con él. Y con guantes.»</p>
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lilac font-display text-sm font-extrabold" aria-hidden="true">ÑS</span>
+              <span class="text-sm leading-snug text-slate-700"><strong class="block font-display text-base font-bold text-ink">Capitán Ñoño Salpicón</strong>presidente del Club del Perro Travieso</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ REGISTRO: captación + cuenta ============ -->
+      <section id="registro" aria-label="Registro" class="mx-auto max-w-6xl scroll-mt-6 px-6 pb-16 sm:px-10 sm:pb-24">
+        <div class="grid gap-5 lg:grid-cols-2 lg:items-start">
+
+          <!-- Captación (lead) -->
+          <div class="rounded-3xl bg-brand-50 p-7 sm:p-10">
+            <h2 id="lead-title" class="font-display text-3xl font-extrabold leading-tight tracking-tighter sm:text-4xl">Entra en la lista de rescate</h2>
+            <p class="mt-3 text-lg text-slate-700">Déjanos tu nombre y tu correo y te avisaremos de las novedades de esta parodia. Nada más.</p>
+
+            <form id="form-lead" class="mt-7 space-y-5" action="#" method="post" novalidate data-kind="lead" data-endpoint="/api/leads" aria-labelledby="lead-title">
+              <div>
+                <label class="field-label" for="lead-name">Nombre</label>
+                <input class="field-input" id="lead-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Tu nombre, o el de tu perro" required aria-describedby="lead-name-error">
+                <p class="field-error" id="lead-name-error" data-error-for="name" role="alert" hidden></p>
+              </div>
+              <div>
+                <label class="field-label" for="lead-email">Correo electrónico</label>
+                <input class="field-input" id="lead-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="nombre@ejemplo.com" required aria-describedby="lead-email-error">
+                <p class="field-error" id="lead-email-error" data-error-for="email" role="alert" hidden></p>
+              </div>
+              <!-- Honeypot: fuera de pantalla, no enfocable ni anunciado -->
+              <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+                <label for="lead-website">Sitio web</label>
+                <input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div>
+                <div class="flex items-start gap-3">
+                  <input class="mt-1 h-5 w-5 shrink-0 rounded border-slate-500 accent-brand" id="lead-consent" name="consent" type="checkbox" required aria-describedby="lead-consent-error">
+                  <label class="text-base text-slate-800" for="lead-consent">Acepto que se guarden mi nombre y mi correo solo para avisarme de novedades de esta parodia, según la <a class="font-semibold text-brand-deep underline underline-offset-2" href="/privacidad">Política de privacidad</a>. Puedo pedir que los borren cuando quiera.</label>
+                </div>
+                <p class="field-error" id="lead-consent-error" data-error-for="consent" role="alert" hidden></p>
+              </div>
+              <p class="rounded-xl bg-red-50 px-4 py-3 font-medium text-red-800" data-form-error role="alert" hidden></p>
+              <button class="btn btn-primary w-full sm:w-auto" type="submit" data-loading-text="Enviando…">Enviar solicitud de rescate</button>
+              <p class="rounded-xl bg-mint-soft px-4 py-3 font-semibold text-mint-ink" data-form-status role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+
+          <!-- Crear cuenta -->
+          <div class="rounded-3xl border-2 border-ink p-7 sm:p-10">
+            <h2 id="signup-title" class="font-display text-3xl font-extrabold leading-tight tracking-tighter sm:text-4xl">Crea tu cuenta de rescatista</h2>
+            <p class="mt-3 text-lg text-slate-700">Una cuenta para seguir tus rescates imaginarios. Usaremos tu correo para confirmarla y para avisarte de novedades de esta parodia.</p>
+
+            <form id="form-signup" class="mt-7 space-y-5" action="#" method="post" novalidate data-kind="signup" data-endpoint="/api/auth/signup" aria-labelledby="signup-title">
+              <div>
+                <label class="field-label" for="signup-name">Nombre (opcional)</label>
+                <input class="field-input" id="signup-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="signup-name-error">
+                <p class="field-error" id="signup-name-error" data-error-for="name" role="alert" hidden></p>
+              </div>
+              <div>
+                <label class="field-label" for="signup-email">Correo electrónico</label>
+                <input class="field-input" id="signup-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="nombre@ejemplo.com" required aria-describedby="signup-email-error">
+                <p class="field-error" id="signup-email-error" data-error-for="email" role="alert" hidden></p>
+              </div>
+              <div>
+                <label class="field-label" for="signup-password">Contraseña</label>
+                <div class="relative">
+                  <input class="field-input pr-24" id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="signup-password-hint signup-password-error">
+                  <button type="button" id="password-toggle" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-3 py-1.5 text-sm font-semibold text-brand-deep hover:bg-brand-50" aria-controls="signup-password" aria-pressed="false" aria-label="Mostrar contraseña">Mostrar</button>
+                </div>
+                <p class="mt-1.5 text-sm text-slate-600" id="signup-password-hint">Mínimo 8 caracteres</p>
+                <p class="field-error" id="signup-password-error" data-error-for="password" role="alert" hidden></p>
+              </div>
+              <div>
+                <div class="flex items-start gap-3">
+                  <input class="mt-1 h-5 w-5 shrink-0 rounded border-slate-500 accent-brand" id="signup-consent" name="consent" type="checkbox" required aria-describedby="signup-consent-error">
+                  <label class="text-base text-slate-800" for="signup-consent">Acepto la <a class="font-semibold text-brand-deep underline underline-offset-2" href="/privacidad">Política de privacidad</a> y que se guarden mis datos para gestionar mi cuenta y avisarme de novedades de esta parodia.</label>
+                </div>
+                <p class="field-error" id="signup-consent-error" data-error-for="consent" role="alert" hidden></p>
+              </div>
+              <p class="rounded-xl bg-red-50 px-4 py-3 font-medium text-red-800" data-form-error role="alert" hidden></p>
+              <button class="btn btn-ink w-full sm:w-auto" type="submit" data-loading-text="Creando cuenta…">Crear mi cuenta</button>
+              <p class="rounded-xl bg-mint-soft px-4 py-3 font-semibold text-mint-ink" data-form-status role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section id="faq" aria-labelledby="faq-title" class="mx-auto max-w-6xl scroll-mt-6 px-6 pb-16 sm:px-10 sm:pb-24 lg:grid lg:grid-cols-3 lg:gap-12">
+        <h2 id="faq-title" class="section-title">Preguntas frecuentes</h2>
+        <div class="mt-8 divide-y divide-slate-200 border-y border-slate-200 lg:col-span-2 lg:mt-2">
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg font-display text-xl font-bold tracking-tight [&::-webkit-details-marker]:hidden">
+              ¿Esto es real?
+              <svg class="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="mt-3 text-lg leading-relaxed text-slate-700">No. Es una parodia del clásico «el perro se comió mi tarea». No hay rescatistas, ni laboratorio, ni tareas recuperadas. El único perro involucrado es retórico.</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg font-display text-xl font-bold tracking-tight [&::-webkit-details-marker]:hidden">
+              ¿Qué hacen con mis datos?
+              <svg class="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="mt-3 text-lg leading-relaxed text-slate-700">Guardamos tu nombre y tu correo solo para avisarte de novedades de esta parodia. Si creas una cuenta, también guardamos tu contraseña de forma protegida. No los vendemos ni los compartimos, y puedes pedir que los eliminemos cuando quieras.</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg font-display text-xl font-bold tracking-tight [&::-webkit-details-marker]:hidden">
+              ¿Qué mascotas atienden?
+              <svg class="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="mt-3 text-lg leading-relaxed text-slate-700">En esta ficción, todas: perros, gatos, hámsters y loros con opiniones. Los perros siguen siendo el 100 % de nuestra casuística imaginaria.</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg font-display text-xl font-bold tracking-tight [&::-webkit-details-marker]:hidden">
+              ¿Sirve para justificar una entrega ante un profesor?
+              <svg class="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="mt-3 text-lg leading-relaxed text-slate-700">No. «Se la comió el perro» es un cliché, y de eso va el chiste. Entrega tu tarea a tiempo y dale una galleta al perro.</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg font-display text-xl font-bold tracking-tight [&::-webkit-details-marker]:hidden">
+              ¿Cuánto cuesta?
+              <svg class="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="mt-3 text-lg leading-relaxed text-slate-700">Nada real. Las tarifas son parte del chiste: no hay cobros ni pagos de ningún tipo.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  {% include "_footer.html" %}
+</div>
+{% endblock %}
